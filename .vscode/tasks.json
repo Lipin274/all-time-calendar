@@ -7,7 +7,7 @@
       "command": "serverpod",
       "args": ["start"],
       "options": {
-        "cwd": "${workspaceFolder}/the_server_server",
+        "cwd": "${workspaceFolder}/gymtape_server",
         "env": {
           "SERVERPOD_PASSWORD_database": "0K5y2IIgPTs6uqCYl5Ak8D3rzZWp_GyB",
           // Marks a `serverpod start` launched from the IDE, which is the

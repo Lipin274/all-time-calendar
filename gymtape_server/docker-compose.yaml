@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: gymtape
+      POSTGRES_PASSWORD: "0K5y2IIgPTs6uqCYl5Ak8D3rzZWp_GyB"
+    volumes:
+      - gymtape_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "2UEOaeJzyGCzXWLIP-1uBfEsZxPQ188c"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: gymtape_test
+      POSTGRES_PASSWORD: "qY9qSkrVe2_IRYOeTuaaZLMAw2ash2H7"
+    volumes:
+      - gymtape_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "k-r_Xk_IbIYFjzuTLXmvaFQFj5tpqJCQ"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  gymtape_data:
+  gymtape_test_data:

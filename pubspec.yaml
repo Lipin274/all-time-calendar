@@ -5,7 +5,7 @@ environment:
   sdk: '^3.12.2'
 
 workspace:
-  - the_server_client
-  - the_server_server
-  - the_server_flutter
+  - gymtape_client
+  - gymtape_server
+  - gymtape_flutter
 

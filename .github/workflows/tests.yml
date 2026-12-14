@@ -42,9 +42,9 @@ jobs:
           echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
 
       - name: Run Serverpod generator
-        working-directory: the_server_server
+        working-directory: gymtape_server
         run: serverpod generate
 
       - name: Run tests
-        working-directory: the_server_server
+        working-directory: gymtape_server
         run: dart test
